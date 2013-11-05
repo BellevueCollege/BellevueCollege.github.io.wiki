@@ -1,0 +1,1 @@
+Welcome to the BellevueCollege.github.io wiki!
