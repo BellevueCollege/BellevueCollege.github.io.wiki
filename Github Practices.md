@@ -3,6 +3,7 @@ This page documents the standard practices Bellevue College uses for repositorie
 ## Issues
 
 ### Labels
+[[images/Issues-CtcApi.png|frame|align=right|float|alt=Example labels from CtcApi]]
 
 While a new repository comes with a minimal set of labels, we've established the following set to provide more comprehensive identification and categorization:
 
@@ -19,5 +20,3 @@ While a new repository comes with a minimal set of labels, we've established the
     * **Question** (purple) - already provided
 
 * **Area** labels (yellow) - This category is often project-specific and is used to associate issues with a particular component of the project. Examples include *core*, *documentation*, *database*, etc.
-
-[[images/Issues-CtcApi.png|frame|align=center|alt=Example labels from CtcApi]]
