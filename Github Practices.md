@@ -3,7 +3,7 @@ This page documents the standard practices Bellevue College uses for repositorie
 ## Issues
 
 ### Labels
-[[images/Issues-CtcApi.png|frame|align=right|float|alt=Example labels from CtcApi]]
+[[images/Issues-CtcApi.png|frame|align=right|float]]
 
 While a new repository comes with a minimal set of labels, we've established the following set to provide more comprehensive identification and categorization:
 
