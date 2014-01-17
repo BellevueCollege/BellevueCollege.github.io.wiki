@@ -20,4 +20,4 @@ While a new repository comes with a minimal set of labels, we've established the
 
 * **Area** labels (yellow) - This category is often project-specific and is used to associate issues with a particular component of the project. Examples include *core*, *documentation*, *database*, etc.
 
-[[images/Issues-CtcApi.png|align=center]]
+[[images/Issues-CtcApi.png|frame|align=center|alt=Example labels from CtcApi]]
