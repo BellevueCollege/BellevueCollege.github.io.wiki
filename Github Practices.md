@@ -1,5 +1,3 @@
-# Bellevue College's Github practices
-
 This page documents the standard practices Bellevue College uses for repositories hosted on Github.
 
 ## Issues
