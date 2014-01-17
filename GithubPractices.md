@@ -8,8 +8,6 @@ This page documents the standard practices Bellevue College uses for repositorie
 
 While a new repository comes with a minimal set of labels, we've established the following set to provide more comprehensive identification and categorization:
 
-[[Issues-CtcApi.png|align=right]]
-
 * **Priority** labels
     * **1-Blocker** (red)
     * **2-Critical** (orange)
@@ -23,3 +21,5 @@ While a new repository comes with a minimal set of labels, we've established the
     * **Question** (purple) - already provided
 
 * **Area** labels (yellow) - This category is often project-specific and is used to associate issues with a particular component of the project. Examples include *core*, *documentation*, *database*, etc.
+
+[[images/Issues-CtcApi.png|align=center]]
