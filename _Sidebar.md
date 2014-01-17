@@ -1,1 +1,3 @@
-[[_TOC_]]
+**Table of Contents**
+
+* [[Github Practices]]
