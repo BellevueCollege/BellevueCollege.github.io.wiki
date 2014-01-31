@@ -89,12 +89,12 @@ ELMAH is a standard Exception management and logging handler in wide use around 
 
 ### Configuring ELMAH
 
-The default configuration stores the ELMAH log in memory. Be aware that this means log entries
+The default configuration stores the ELMAH log in memory. Be aware that this means log entries:
 
 + will not persist accross application restarts.
 + can only be viewed for the server on which they were logged. (Not appropriate for clusters.)
 
-If you decide to continue using the memory log increasing the default log size is reccommended:
+If you decide to continue using the memory log, increasing the default log size is reccommended:
 
 ```xml
   <elmah>
@@ -104,7 +104,7 @@ If you decide to continue using the memory log increasing the default log size i
   </elmah>
 ```
 
-Applications deployed to QA or Production should be configured to both write output to the common ELMAH database and send e-mail notifications, since we are only using it to report *unhandled* Exceptions.
+Applications deployed to QA or Production should be configured to both write output to the common **Elmah** database and send e-mail notifications, since we are only using it to report unhandled Exceptions:
 
 ```xml
   ...
@@ -112,7 +112,8 @@ Applications deployed to QA or Production should be configured to both write out
     ...
     <errorLog	type="Elmah.SqlErrorLog, Elmah" 
 				connectionStringName="Elmah.Sql" 
-				applicationName="(see notes)" />
+				applicationName="(see notes)"
+	/>
 	<!-- NOTE: The from address is required, and MUST match the account configured in Smtp.config -->
 	<errorMail  to="sample.recipient@bellevuecollege.edu"
     	        from="from.address@bellevuecollege.edu"
@@ -125,22 +126,24 @@ Applications deployed to QA or Production should be configured to both write out
   ...
 ```
 
-Notice that the SqlErrorLog references a *connectionStringName*:
+*ApplicationName* and *ApplicationNameQA* are recommended for the **applicationName** attribute.
+
+Notice that the SqlErrorLog references a **connectionStringName**:
 
 ```xml
   ...
   <connectionStrings>
     ...
-    <add name="Elmah.Sql" connectionString="data source=SERVER_NAME;initial catalog=ELMAH_DATABASE_NAME;integrated security=True;"/>
+    <add name="Elmah.Sql" connectionString="data source=SERVER_NAME;initial catalog=Elmah;integrated security=True;"/>
     ...
   </connectionStrings>
   ...
 ```
 
-+ **If this is a new deployment**, make sure the application pool identity has read/write access to the ELMAH database.
-+ *ApplicationName* and *ApplicationNameQA* are recommended for the **applicationName** attribute. 
+**If this is a new deployment**, make sure the application pool identity has read/write access to the **Elmah** database.
 
-We also want to filter out some errors we have little-to-no control over, so that e-mail recipients don't get buried in messages. The following filter rules tell ELMAH not to send e-mail for any HTTP 404 errors or Exceptions caused by Google bots crawling the site:
+
+We also want to filter out errors we have little-to-no control over, so that e-mail recipients don't get flooded with messages they can't do anything about. The following filter rules tell ELMAH not to send e-mail for any HTTP 404 errors or Exceptions caused by bots crawling the site:
 
 ```xml
   ...
@@ -151,7 +154,7 @@ We also want to filter out some errors we have little-to-no control over, so tha
           <and>
             <or>
               <equal binding="HttpStatusCode" value="404" type="Int32" />
-              <regex binding="Context.Request.UserAgent" pattern="googlebot" />
+              <regex binding="Context.Request.UserAgent" pattern="googlebot|exabot" />
             </or>
             <regex binding="FilterSourceType.Name" pattern="mail" />
            </and>
@@ -162,22 +165,45 @@ We also want to filter out some errors we have little-to-no control over, so tha
   ...
 ```
 
-For more information and examples about filtering ELMAH output, see
+For more information about, and examples of, filtering ELMAH output see
 
 + http://code.google.com/p/elmah/wiki/ErrorFiltering
 + [Example of nested boolean rules](http://stackoverflow.com/a/7720547/1058872)
 
 ### Security
 
-TODO
+For security reasons, ELMAH is configured to initially not allow access to the log viewer from remote machines. Once the application is deployed, we want to allow access to support personnel:
 
 ```xml
-  <authorization>
-	<!-- NOTE: When using CtcApi.Web.Security.ActiveDirectoryRoleProvider do not include the domain -->
-	<allow roles="AD_GROUP_NAME" />
-	<deny users="*" />
-  </authorization>
+  ...
+  <elmah>
+    ...
+	<!--
+		See http://code.google.com/p/elmah/wiki/SecuringErrorLogPages for 
+		more information on remote access and securing ELMAH.
+	-->
+	<security allowRemoteAccess="true" />
+    ...
+  </elmah>
+  ...
+  <location path="elmah.axd" inheritInChildApplications="false">
+	...
+	<system.web>
+		<!-- 
+			See http://code.google.com/p/elmah/wiki/SecuringErrorLogPages for 
+			more information on using ASP.NET authorization securing ELMAH.
+		-->
+		<authorization>
+			<allow roles="AD_GROUP_NAME" />
+			<deny users="*" />  
+		</authorization>
+	</system.web>
+	...
+  </location>
+  ...
 ```
+
+For more details, see http://code.google.com/p/elmah/wiki/SecuringErrorLogPages
 
 ## Common.Logging
 
@@ -335,16 +361,15 @@ E-mail targets are generally used for notification alerts to support personnel -
   <variable name="fromAddress" value="${smtpUsername}@bellevuecollege.edu"/>
   <variable name="emailRecipients" value="sample.recipient@bellevuecollege.edu"/>
 
-
   <targets>
     <!-- NOTE: The from address is required, and MUST match the account configured in Smtp.config -->
     <target name="emailAlert" xsi:type="Mail"
-                        enableSsl="true"
-                from="${fromAddress}"
-                to="${emailRecipients}"
-                subject="${applicationName} Error: ${logger}"
-                body="${message}"
-                        useSystemNetMailSettings="true"
+            enableSsl="true"
+            from="${fromAddress}"
+            to="${emailRecipients}"
+            subject="${applicationName} Error: ${logger}"
+            body="${message}"
+            useSystemNetMailSettings="true"
       />
   </targets>
   ...
