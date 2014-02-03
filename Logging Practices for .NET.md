@@ -154,7 +154,7 @@ We also want to filter out errors we have little-to-no control over, so that e-m
           <and>
             <or>
               <equal binding="HttpStatusCode" value="404" type="Int32" />
-              <regex binding="Context.Request.UserAgent" pattern="googlebot|exabot" />
+              <regex binding="Context.Request.UserAgent" pattern="googlebot|exabot|msnbot|nutch|bingbot|blekkobot|yandex|robot" />
             </or>
             <regex binding="FilterSourceType.Name" pattern="mail" />
            </and>
