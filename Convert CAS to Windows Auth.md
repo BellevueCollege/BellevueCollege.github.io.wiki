@@ -30,5 +30,5 @@ The steps above configure the application for Windows Authentication, but the se
 1.	Open `inetmgr.exe`
 1.	Select the application node in the tree to the left.
 1.	In the center pane, select the *Features view* tab and then double-click *Authentication* (in the IIS group).
-1.	Ensure that **Windows Authentication** is `Enabled`.
+1.	Ensure that **Windows Authentication** and **Basic Authentication** (for browsers that do not support NTLM) are `Enabled`.
 1.	Restart IIS. (May not be necessary, but I always do it for good measure.)
