@@ -41,29 +41,36 @@ acceptable answers. The important thing is that somebody thought about
 it and made a decision rather than just letting the momentum of the
 status quo continue.
 
-### Design for .NET applications
+### Database design
 
-The current standard for ASP.NET Web applications is [MVC version 3](http://www.asp.net/mvc), with the [Razor view engine](http://www.asp.net/mvc/videos/mvc-3/mvc-3-razor-view-engine).
+#### Accessing data from the ODS
 
-Some applications still use ASP.NET [Web Forms](http://www.asp.net/web-forms) (instead of MVC). It was previously believed that Microsoft would abandon Web Forms, but that no longer seems to be the case as they've released an updated version which includes many of the features found in MVC.
+If [ODS (private repo)](https://github.com/ctcdev/ods-legacy) data is going to be included directly in the application's database schema, do not query those views directly. Instead create a view in the application's database which returns only the columns you need. Every column included adds overhead to the final query.
 
-#### Infrastructure resources
+```sql
+-- Instead of the following call (e.g. in a stored procedure):
+ 
+SELECT * FROM ODS.dbo.vw_Employee
+ 
+-- Create your own view
+CREATE VIEW vw_Employee
+AS
+	SELECT e.AliasName, e.ADUserName
+	FROM ODS.dbo.vw_Employee e
+ 
+-- And then use that view
+SELECT * FROM vw_Employee
+```
 
-When requesting resources from other departments (e.g. for deployment of a new application), be sure to include the following information:
+### Platform-specific design guides
 
-##### IIS
-
-* URL
-* Version of .NET - unless otherwise stated, .NET 4 is assumed.
-* "Friendly" *From* address, if desired, if the application sends e-mail
-  * Username alias, and
-  * Display name
++	[[Design for .NET Applications|Developing .NET Applications#Project setup & configuration]]
 
 ## Implementation
 
 For software applications, *implementation* is the construction of the actual application - including writing code, implementing interfaces, etc.
 
-#### Naming conventions
+### Naming conventions
 
 | Type | Style | Notes |
 |------|-------|-------|
@@ -81,17 +88,43 @@ For software applications, *implementation* is the construction of the actual ap
 +	start a name with a number.
 +	use dashes in names.
 
-#### Version numbers
+### Version numbers
 
 (currently under review)
 
-##### Displaying the version
+#### Displaying the version
 
 Whenever possible, each application should display its version in an unobtrusive location, where it does not interfere with the overall application design. If this is not possible, include the version in the web application's source - as an HTML comment.
 
-##### Release candidates
+#### Release candidates
 
 *Candidate* releases are designated versions that are believed to be ready for deployment to production - pending approval from QA. To be designated as a *Release Candidate* all assigned bugs/tasks for the target milestone must be resolved/completed. If a release is being pushed to QA in order that recently fixed/implemented functionality can be tested, but there are still active work items in the release backlog, it should **not** be labeled as a Release Candidate.
 
 The Release Candidate label is primarily internal terminology - for use when the team is discussing the different releases. It does not need to be included in the version information displayed within the application.
+
+### General programming guidelines
+
+#### Session state
+
+Avoid using the HTTP Session State to store large objects, or for long-term storage. Be mindful of the memory space Session State is using and that it does not always work well in a clustered environment.
+
+### Platform-specific implementation guides
+
++	[[Developing .NET Applications]]
+
+## Deployment
+
+TODO
+
+### Platform-specific deployment guides
+
++	[[Deploying .NET Applications]]
+
+## Maintenance
+
+TODO
+
+### Platform-specific maintenance guides
+
++	[[Maintaining .NET Applications]]
 

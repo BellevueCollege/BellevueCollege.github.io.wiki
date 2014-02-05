@@ -4,7 +4,8 @@ At the time of this writing, the vast majority of .NET applications at the colle
 
 ## Visual Studio
 
-**Current version:** 2012
+**Current version:** 2012 (*Ultimate* edition is recommended)
+
 
 ### Visual Studio add-ons
 
@@ -34,6 +35,22 @@ At the time of this writing, the vast majority of .NET applications at the colle
 
 ## Project setup & configuration
 
+The current standard for ASP.NET Web applications is [MVC version 3](http://www.asp.net/mvc), with the [Razor view engine](http://www.asp.net/mvc/videos/mvc-3/mvc-3-razor-view-engine).
+
+Some applications still use ASP.NET [Web Forms](http://www.asp.net/web-forms) (instead of MVC). It was previously believed that Microsoft would abandon Web Forms, but that no longer seems to be the case as they've released an updated version which includes many of the features found in MVC.
+
+### Infrastructure resources
+
+When requesting resources from other departments (e.g. for deployment of a new application), be sure to include the following information:
+
+#### IIS
+
+* URL
+* Version of .NET - unless otherwise stated, .NET 4 is assumed.
+* "Friendly" *From* address, if desired (if the application sends e-mail)
+  * Username alias, and
+  * Display name
+
 ### Project folders
 
 Each .NET *project* in a Visual Studio *solution* should be named such that it identifies what kind of project it is. For example:
@@ -52,8 +69,8 @@ Each .NET *project* in a Visual Studio *solution* should be named such that it i
 
 The folder containing the solution should simply be the *ProjectName*, without any extension. This root folder should contain the hidden `.git` repository folder and the following files:
 
-+	.gitignore
-+	.gitattributes
++	.gitignore - see [[Default .NET gitignore]]
++	.gitattributes - see [[Default .NET gitattributes]]
 +	README.md
 +	LICENSE.txt (if applicable)
 
@@ -109,11 +126,12 @@ In addition to the section(s) above, every .NET web application project should a
 [[images/VisualStudio-WebConfigTransforms.png|align=right|float]]
 
 +	[Web.config transformation](http://www.asp.net/mvc/tutorials/deployment/visual-studio-web-deployment/web-config-transformations) files for *QA* and *Release* builds.
-+	An appropriately filled out Properties\\*AssemblyInfo.cs* file. At a minimum this should include
++	An appropriately filled out `Properties\AssemblyInfo.cs` file. At a minimum this should include
 	+	**AssemblyCompany** - *Bellevue College*
 	+	**AssemblyProduct** - Name of the application. No spaces.
 	+	**AssemblyCopyright** - Copyright statement.
 	+	The current version (same value for the **AssemblyVersion** and **AssemblyFileVersion**)
+*	A `_configSource` folder, populated with appropriate [[configuration files|Configuration Files for ASP.NET]].
 
 ### Database source control
 
