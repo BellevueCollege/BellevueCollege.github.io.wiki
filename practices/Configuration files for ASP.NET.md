@@ -1,11 +1,37 @@
-As noted in [[Developing .NET Applications]], ASP.NET projects should store college-specific settings in external configuration files. This article provides guidance for the most common of these files.
-
 **NOTE:**
 >.NET configuration attributes are generally case-sensitive, so if a setting isn't working ensure that you have the correct case.
 
-## Authentication.config
+## Web.config modifications
 
-If the application does not require authentication either do not include an `authentication` node at all, or set the `mode` to `None`:
+### Enforcing HTTPS connections
+
+The standard way to force HTTPS connections on a per-application basis is with *URL rewriting*:
+
+```xml
+	<system.webServer>
+	...
+    <rewrite>
+      <rules>
+        <rule name="HTTPs Redirect" stopProcessing="true">
+          <match url=".*" />
+          <conditions logicalGrouping="MatchAny">
+            <add input="{HTTP_X_FORWARDED_PROTO}" pattern="^https$" negate="true" />
+          </conditions>
+          <action type="Redirect" url="https://{HTTP_HOST}{REQUEST_URI}" appendQueryString="true" redirectType="Permanent" />
+        </rule>
+      </rules>
+    </rewrite>
+	...
+	</system.webServer>
+```
+
+## External configuration files
+
+As noted in [[Developing .NET Applications]], ASP.NET projects should store college-specific settings in external configuration files. This article provides guidance for the most common of these files.
+
+### Authentication.config
+
+If the application does not require authentication, either do not include an `authentication` node at all, or set the `mode` to `None`:
 
 ```xml
 <authentication mode="None"/>
@@ -28,7 +54,7 @@ If the application does not require authentication either do not include an `aut
 </authentication>
 ```
 
-## RoleManager.config
+### RoleManager.config
 
 Applications configured to use Windows authentication automatically know how to query Active Directory to determine Role membership (e.g. membership in an AD group). For applications configured to use Forms authentication (such as those using CAS), ASP.NET must be supplied with a provider that can perform these queries. Such a provider is included in the [CtcApi](https://github.com/BellevueCollege/CtcApi), but needs to be configured with the Active Directory settings for the organization:
 
@@ -41,11 +67,11 @@ Applications configured to use Windows authentication automatically know how to 
 </roleManager>
 ```
 
-## Error reporting/logging configurations
+### Error reporting/logging configurations
 
 Following the [[Logging Practices for .NET]] guidance, ELMAH should be configured to both write to the database and send e-mail notifications in response to unhandled Exceptions, while NLog should be configured to send e-mail notifications for log levels of Error and above, and write all log messages to the **Elmah** database.
 
-### ElmahMail.config
+#### ElmahMail.config
 
 ```xml
 <errorMail
@@ -57,7 +83,7 @@ Following the [[Logging Practices for .NET]] guidance, ELMAH should be configure
 />
 ```
 
-### NLog.config
+#### NLog.config
 
 ```xml
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
@@ -111,7 +137,7 @@ Following the [[Logging Practices for .NET]] guidance, ELMAH should be configure
 </nlog>
 ```
 
-### ElmahAuthorization.config
+#### ElmahAuthorization.config
 
 Controls access to the `elmah.axd` page for viewing application logs.
 
@@ -123,7 +149,7 @@ Controls access to the `elmah.axd` page for viewing application logs.
 </authorization>
 ```
 
-## Smtp.config
+### Smtp.config
 
 Both the ELMAH and NLog configurations rely on the standard .NET [mailSettings/smtp](http://msdn.microsoft.com/en-us/library/ms164240%28v=vs.110%29.aspx) node being configured.
 
@@ -141,7 +167,7 @@ Both the ELMAH and NLog configurations rely on the standard .NET [mailSettings/s
 </smtp>
 ```
 
-## Other configuration files
+### Other external configuration files
 
 Other `.config` files the project will likely have include:
 
