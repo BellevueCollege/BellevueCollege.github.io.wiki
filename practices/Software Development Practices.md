@@ -14,8 +14,8 @@ If the project will be shared (with other colleges, etc.) a repository should be
 
 ## Design
 
-*Software Design* refers not just to the ***U**ser **I**nterface (UI)*,
-or even the much broader ***U**ser e**X**perience (UX)* but also which
+*Software Design* refers not just to the _**U**ser **I**nterface (UI)_,
+or even the much broader _**U**ser e**X**perience (UX)_ but also which
 components make up the overall solution and how they work together. For
 example, the following are all design considerations - along with UI and
 UX:
@@ -33,9 +33,9 @@ UX:
 -   What platform will the application run on? Why?
 
 Notice that these are mostly questions. When designing a software
-application, you should always be able to answer the question, "*why are
-we using **this** technology/component/product/approach/etc.?*" You
-don't necessarily have to ***defend*** the decision - "*that's what we
+application, you should always be able to answer the question, "_why are
+we using **this** technology/component/product/approach/etc.?_" You
+don't necessarily have to _**defend**_ the decision - "*that's what we
 know*", "*all the other apps are on this server*", etc. can be perfectly
 acceptable answers. The important thing is that somebody thought about
 it and made a decision rather than just letting the momentum of the
@@ -64,7 +64,7 @@ SELECT * FROM vw_Employee
 
 ### Platform-specific design guides
 
-+	[[Design for .NET Applications|Developing .NET Applications#Project setup & configuration]]
++	[[Design for .NET Applications|Developing .NET Applications#project-setup--configuration]]
 
 ## Implementation
 
