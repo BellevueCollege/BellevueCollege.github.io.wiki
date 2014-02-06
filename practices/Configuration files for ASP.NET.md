@@ -44,7 +44,7 @@ If the application does not require authentication, either do not include an `au
 ```
 
 **TIP:**
->`Windows` mode does not require a *role provider* be configured (it will automatically work with the default ASP.NET role provider), but is also compatible with the [ActiveDirectoryRoleProvider](https://github.com/BellevueCollege/CtcApi/wiki/CtcApi.Web.Security#wiki-activedirectoryroleprovider) from the [CtcApi](https://github.com/BellevueCollege/CtcApi) when [configured to do so]().
+>`Windows` mode does not require a *role provider* be configured (it will automatically work with the default ASP.NET role provider), but is also compatible with the [ActiveDirectoryRoleProvider](https://github.com/BellevueCollege/CtcApi/wiki/CtcApi.Web.Security#wiki-activedirectoryroleprovider) from the [CtcApi](https://github.com/BellevueCollege/CtcApi) when [configured to do so](#rolemanagerconfig).
 
 `Forms` mode directs the user to the specified login page. All authentication (and authorization - e.g. permissions, role membership) needs to be managed by the application. Historically, this has primarily been used with [Jasig CAS](http://www.jasig.org/cas) for a single sign-on experience across applications.
 
