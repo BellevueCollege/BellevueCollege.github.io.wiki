@@ -2,7 +2,7 @@ Welcome to the wiki for [Bellevue College](http://www.bellevuecollege.edu)'s dep
 
 ## Table of contents
 
-1.  Software development practices
+1.  [[Software Development Practices]]
     1.  [[Using Github|Github Practices]]
     2.  Logging and error reporting
         1.  [[For .NET|Logging Practices for .NET]]
