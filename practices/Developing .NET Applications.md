@@ -29,9 +29,9 @@ At the time of this writing, the vast majority of .NET applications at the colle
 	4.	Set both the *Tab size* and *Indent size* to `2`.
 	5.	Ensure *Insert spaces* is selected.
 	6.	Click `OK` to accept the changes and close the dialog box.
-2.	[[Add the college's package repository|NuGet#Adding the package source]].
+2.	[[Add the college's package repository|NuGet#adding the package source]].
 
-![Screenshot](images/VisualStudio-Options-TabSettings.png)
+[[images/VisualStudio-Options-TabSettings.png]]
 
 ## Project setup & configuration
 
