@@ -53,19 +53,19 @@ When requesting resources from other departments (e.g. for deployment of a new a
 
 ### Project folders
 
-Each .NET *project* in a Visual Studio *solution* should be named such that it identifies what kind of project it is. For example:
-
 [[images/VisualStudio-ProjectFolders.png|align=right|float]]
+
+Each .NET *project* in a Visual Studio *solution* should be named such that it identifies what kind of project it is. For example:
 
 +	*ProjectName*.**Web** to denote the web application portion of the product.
 +	*ProjectName*.**DB** for the related database project (see Red Gate SQL Tools).
 +	*ProjectName*.**WS** for a web service project.
 
+[[images/VisualStudio-SolutionFiles.png|align=right|float]]
+
 *Unit test* projects should begin with the word *Test* followed by a period, then the name of the project they contain tests for - so that they are grouped together in the Solution View:
 
 +	**Test**.*ProjectName*
-
-[[images/VisualStudio-SolutionFiles.png|align=right|float]]
 
 The folder containing the solution should simply be the *ProjectName*, without any extension. This root folder should contain the hidden `.git` repository folder and the following files:
 
