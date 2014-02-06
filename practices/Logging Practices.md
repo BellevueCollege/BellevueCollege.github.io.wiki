@@ -4,7 +4,7 @@ Generally speaking, there are two classifications of log output: Errors and info
 
 ## Standard practices
 
-Both ELMAH and NLog provide a variety of ways to configure, filter and consume log output - without requiring any changes in the code. DevCom has defined the following standard practices for configuring logging:
+The college has defined the following standard practices for configuring logging:
 
 **In production environments**
 
