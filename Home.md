@@ -4,6 +4,7 @@ Welcome to the wiki for [Bellevue College](http://www.bellevuecollege.edu)'s dep
 
 1.  [[Software Development Practices]]
     1.  [[Using Github|Github Practices]]
+		1.	[[Using the Github wiki]]
     2.  [[Logging and error reporting|Logging Practices]]
         1.  [[Logging for .NET|Logging Practices for .NET]]
     3.  [[Developing .NET Applications]]
