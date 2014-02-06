@@ -4,8 +4,10 @@ Welcome to the wiki for [Bellevue College](http://www.bellevuecollege.edu)'s dep
 
 1.  [[Software Development Practices]]
     1.  [[Using Github|Github Practices]]
-    2.  Logging and error reporting
-        1.  [[For .NET|Logging Practices for .NET]]
+    2.  [[Logging and error reporting|Logging Practices]]
+        1.  [[Logging for .NET|Logging Practices for .NET]]
+    3.  [[Developing .NET Applications]]
     3.  [[NuGet]]
 2.  HowTos
     1.  [[Convert CAS to Windows Authentication|Convert CAS to Windows Auth]]
+    2.  [[Correct EOL corruption|Correct EOL characters in repo]]
