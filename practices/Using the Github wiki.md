@@ -6,6 +6,10 @@ The Github wiki parser supports several markup languages. We have chosen to use 
 +	[Writing on Github](https://help.github.com/articles/writing-on-github) - Github enhancements to traditional Markdown.
 +	[GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown) - Differences from traditional Markdown.
 
+## Searching the wiki
+
+Github does not provide a mechanism for directly searching wiki contents. There are two [recommended work-arounds](http://stackoverflow.com/questions/12535602/search-for-a-keyword-within-a-github-wiki): Perform a Google [*site:* search](http://www.makeuseof.com/tag/5-ways-to-do-a-site-specific-search-within-any-website/) (which does not appear to work), and the [Github Wiki Search](https://github.com/linyows/github-wiki-search) browser add-on. (@shawn-bellevuecollege has confirmed the add-on on Firefox.)
+
 ## Additional syntax notes
 
 This section documents oddities and/or syntax not well documented elsewhere. It is assumed that you have already familiarized yourself with the reference material listed above.
