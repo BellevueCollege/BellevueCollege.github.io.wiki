@@ -35,6 +35,7 @@ $ git config core.autocrlf true
 
 ```bash
 (dev)$ git checkout --orphan tempBranch
+# WARNING: Using bash 'rm' can delete files not protected by source control
 (tempBranch)$ git rm -rf *
 (tempBranch)$ git checkout dev
 ```
