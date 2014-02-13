@@ -8,7 +8,11 @@ Welcome to the wiki for [Bellevue College](http://www.bellevuecollege.edu)'s dep
     2.  [[Logging and error reporting|Logging Practices]]
         1.  [[Logging for .NET|Logging Practices for .NET]]
     3.  [[Developing .NET Applications]]
-    3.  [[NuGet]]
+		-	Project files
+			1.	[[Configuration files for ASP.NET]]
+			2.	[[Default .NET gitignore]]
+			3.	[[Default .NET gitattributes]]
+    4.  [[NuGet]]
 2.  HowTos
     1.  [[Convert CAS to Windows Authentication|Convert CAS to Windows Auth]]
     2.  [[Correct EOL corruption|Correct EOL characters in repo]]

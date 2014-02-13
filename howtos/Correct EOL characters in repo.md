@@ -21,6 +21,10 @@ but you may want to include specific instructions for known/expected filetypes. 
 ...
 ```
 
+See also
+
+-	[[Default .NET gitattributes]]
+
 ## Step 2: Set autocrlf to true
 
 ```bash
