@@ -4,6 +4,8 @@ Prior to early 2014, many college ASP.NET applications used [Jasig CAS](http://w
 
 CAS was added to these projects with [NuGet](https://www.nuget.org/), so simply use the package manager to remove the **DotNetCasClient** library. In Visual Studio:
 
+[[images/VisualStudio-PackageMan-DotNetCasClient.png|align=center]]
+
 1.	Open the NuGet package manager.
 1.	Expand the *Installed packages* node and select *All*.
 1.	Find **DotNetCasClient** in the list and click its `Uninstall` button.
