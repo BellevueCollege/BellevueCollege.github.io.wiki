@@ -9,7 +9,7 @@ Sometimes, it is necessary to configure a Visual Studio project to use IIS on th
 
 [[images/VisualStudio-ProjectProperties-WebIIS.png|align=center]]
 
-[[images/AddingVirtualDirectoryToIIS.png|align=right|float]]
+[[images/AddingVirtualDirectoryToIIS.png|float=right]]
 
 If you did not click the `Create Virtual Directory` button, you will need to perform the following steps manually:
 
