@@ -57,3 +57,7 @@ Most logging frameworks, support 6 ***[levels](https://github.com/nlog/nlog/wiki
 </td><td> Current security context. Output of each iteration of a loop.
 </td></tr></tbody>
 </table>
+
+## See also
+
+-	[[Logging Practices for .NET]]

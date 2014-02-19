@@ -319,3 +319,6 @@ E-mail targets are generally used for notification alerts to support personnel -
 ```
 
 The **useSystemNetMailSettings** attribute tells NLog to use the SMTP settings specified in the standard .NET [mailSettings/smtp](http://msdn.microsoft.com/en-us/library/ms164240%28v=vs.110%29.aspx) configuration node. This allows us to configure SMTP authentication for the current security context (i.e. under the IIS application pool identity) rather than explicitly supplying credentials, which would be insecure.
+
+See [[Smtp.config|Configuration files for ASP.NET#smtpconfig]].
+
