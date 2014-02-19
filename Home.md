@@ -12,7 +12,10 @@ Welcome to the wiki for [Bellevue College](http://www.bellevuecollege.edu)'s dep
 			1.	[[Configuration files for ASP.NET]]
 			2.	[[Default .NET gitignore]]
 			3.	[[Default .NET gitattributes]]
-    4.  [[NuGet]]
+	4.	[[Deploying .NET Applications]]
+	5.	[[Maintaining .NET Applications]]
+    6.  [[NuGet]]
 2.  HowTos
     1.  [[Convert CAS to Windows Authentication|Convert CAS to Windows Auth]]
     2.  [[Correct EOL corruption|Correct EOL characters in repo]]
+	3.	[[Configure Visual Studio project for IIS]]
