@@ -25,6 +25,28 @@ The standard way to force HTTPS connections on a per-application basis is with *
 	</system.webServer>
 ```
 
+### Filter unwanted error notifications
+
+The following ELMAH filter rule will stop HTTP 404 notifications and errors caused by common crawlers from being e-mailed:
+
+```xml
+<elmah>
+	...
+    <errorFilter>
+      <test>
+        <and>
+          <or>
+            <equal binding="HttpStatusCode" value="404" type="Int32" />
+            <regex binding="Context.Request.UserAgent" pattern="googlebot|exabot|msnbot|nutch|bingbot|blekkobot|yandex|robot|linkcheck|indexer" />
+          </or>
+          <regex binding="FilterSourceType.Name" pattern="mail" />
+        </and>
+      </test>
+    </errorFilter>
+	...
+</elmah>
+```
+
 ## External configuration files
 
 As noted in [[Developing .NET Applications]], ASP.NET projects should store college-specific settings in external configuration files. This article provides guidance for the most common of these files.
