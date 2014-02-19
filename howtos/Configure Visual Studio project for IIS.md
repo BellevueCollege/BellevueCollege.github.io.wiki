@@ -9,8 +9,6 @@ Sometimes, it is necessary to configure a Visual Studio project to use IIS on th
 
 [[images/VisualStudio-ProjectProperties-WebIIS.png|align=center]]
 
-[[images/AddingVirtualDirectoryToIIS.png|align=right|float]]
-
 If you did not click the `Create Virtual Directory` button, you will need to perform the following steps manually:
 
 ## Add virtual folder to IIS
@@ -20,3 +18,5 @@ If you did not click the `Create Virtual Directory` button, you will need to per
 3.	Enter the name of the application for the **Alias**. This will become folder in the URL (e.g. _classes_ => http://localhost/classes, _entrycodes_ => http://localhost/entrycodes
 4.	For the **Physical path**, browse to and select the _ProjectName_**.Web** folder in your Visual Studio project directory.
 5.	Click `OK`. 
+
+[[images/AddingVirtualDirectoryToIIS.png]]
