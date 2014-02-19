@@ -1,5 +1,8 @@
 Welcome to the wiki for [Bellevue College](http://www.bellevuecollege.edu)'s department of ***Technology Development and Communication***. Here you will find our knowledge base, notes and documentation for the work that we do.
 
+**TIP:**
+>Short URL for this wiki: http://tiny.cc/devcomwiki
+
 ## Table of contents
 
 1.  [[Software Development Practices]]
