@@ -33,6 +33,23 @@ $ git config core.autocrlf true
 
 ## Step 3: Reset the EOL character on all text files
 
+### Method 1
+
+From the [.gitattributes documentation](https://www.kernel.org/pub/software/scm/git/docs/gitattributes.html).
+
+```bash
+$ rm .git/index     # Remove the index to force git to
+$ git reset         # re-scan the working directory
+$ git status        # Show files that will be normalized
+$ git add -u
+$ git add .gitattributes
+$ git commit -m "Introduce end-of-line normalization"
+```
+
+### Method 2
+
+This is the method we used before finding the documented solution above.
+
 1.	Create an orphan branch.
 2.	Delete all files from the orphan branch.
 3.	change back to the original branch.
