@@ -112,9 +112,29 @@ Avoid using the HTTP Session State to store large objects, or for long-term stor
 
 +	[[Developing .NET Applications]]
 
-## Deployment
+## Deployment/Release
 
-TODO
+### Managing releases in source control
+
+When a release candidate has been approved and deployed to production, the `master` branch of the main repository should be updated with changes that were deployed. The following instructions assume that the release candidate changes have already been merged into the `dev` branch on the main repository and that you have configured a remote for this repository named **bc**.
+
+From your local workstation...
+
+1.	Ensure your local `master` and `dev` branches match the (remote) main repository, using `git reset`.
+2.	Merge the local `dev` branch into local `master`.
+3.	Push the updated `master` to the main repository.
+
+```bash
+(???)$ git checkout dev
+(dev)$ git reset bc/dev
+(dev)$ git checkout master
+(master)$ git reset bc/master
+
+(master)$ git merge dev
+(master)$ git push bc
+```
+
+As a side benefit, your local `dev` and `master` branches are now also synchronized with the main repository, so you can create *feature* and *hotfix* branches knowning that you're working off the current code.
 
 ### Platform-specific deployment guides
 
