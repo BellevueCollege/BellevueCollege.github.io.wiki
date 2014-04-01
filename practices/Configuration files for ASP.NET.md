@@ -37,7 +37,7 @@ The following ELMAH filter rule will stop HTTP 404 notifications and errors caus
         <and>
           <or>
             <equal binding="HttpStatusCode" value="404" type="Int32" />
-            <regex binding="Context.Request.UserAgent" pattern="googlebot|exabot|msnbot|nutch|bingbot|blekkobot|yandex|robot|linkcheck|indexer" />
+            <regex binding="Context.Request.UserAgent" pattern="googlebot|exabot|msnbot|nutch|bingbot|blekkobot|yandex|robot|linkcheck|indexer|crawler|spider" />
           </or>
           <regex binding="FilterSourceType.Name" pattern="mail" />
         </and>
