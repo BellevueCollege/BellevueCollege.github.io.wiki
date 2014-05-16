@@ -62,3 +62,10 @@ Now that you have merged your release branch back into the *master* and *dev* br
 ~~~~
 git branch -d release-v2.5
 ~~~~
+
+## Step 7: Push changes to server
+
+~~~~
+git push origin dev
+git push origin master
+~~~~
