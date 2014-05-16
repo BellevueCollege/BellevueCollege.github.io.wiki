@@ -10,7 +10,7 @@ Your first step is to create a release branch from the *dev* branch. The release
 To create the release branch from the *dev* branch run the following git command.
 
 ~~~~
-git checkout release-v2.5 dev
+git checkout -b release-v2.5 dev
 ~~~~
 
 ### Step 2: Commit last minute updates
