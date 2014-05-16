@@ -68,4 +68,5 @@ git branch -d release-v2.5
 ~~~~
 git push origin dev
 git push origin master
+git push origin refs/tags/v2.5
 ~~~~
