@@ -5,7 +5,7 @@ Welcome to the wiki for **[Bellevue College](http://www.bellevuecollege.edu)**'s
 
 See **Pages** on the sidebar for contents of this wiki.
 
-# Commonly Used Articles
+## Commonly Used Articles
 
 * [[Using the Github wiki]]
 * [[Documenting a Release in Git]]
