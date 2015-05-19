@@ -1,1 +1,1 @@
-This content has moved to https://github.com/BellevueCollege/docs/blob/master/git/document-git-release.md you must be logged into GitHub and have access to view the new content location.
+This content has moved to https://github.com/BellevueCollege/docs/blob/master/git/git-application-release.md you must be logged into GitHub and have access to view the new content location.
